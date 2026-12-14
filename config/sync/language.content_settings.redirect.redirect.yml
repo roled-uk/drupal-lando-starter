@@ -1,0 +1,13 @@
+uuid: b9aee52a-ddfc-4ce4-a269-c39716ece862
+langcode: en-gb
+status: true
+dependencies:
+  module:
+    - redirect
+_core:
+  default_config_hash: y734AXEpjry1Ppff_hQQBFQGJvYjF0fk1JoWtp5q2JY
+id: redirect.redirect
+target_entity_type_id: redirect
+target_bundle: redirect
+default_langcode: und
+language_alterable: true

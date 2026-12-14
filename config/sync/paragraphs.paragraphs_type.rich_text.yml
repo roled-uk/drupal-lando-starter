@@ -1,0 +1,10 @@
+uuid: d793fd2c-0a71-4f0e-b507-50f2f5c660a2
+langcode: en-gb
+status: true
+dependencies: {  }
+id: rich_text
+label: 'Rich text'
+icon_uuid: null
+icon_default: null
+description: 'Add formatted text, lists and embedded media.'
+behavior_plugins: {  }

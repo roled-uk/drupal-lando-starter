@@ -1,0 +1,11 @@
+uuid: 1f7e8fc4-e038-41f7-b5dc-fd83db3cbb1d
+langcode: en-gb
+status: true
+dependencies:
+  module: {  }
+_core:
+  default_config_hash: 8UYEKlWeJ8cK8V-9ojit-_9SwBjQKk0SU-UkiuvlWKI
+name: 'Email HTML'
+format: email_html
+weight: 10
+filters: {  }

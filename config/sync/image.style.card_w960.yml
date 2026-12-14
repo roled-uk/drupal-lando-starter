@@ -1,0 +1,21 @@
+uuid: 388fed2a-dba1-4bb7-ac1b-6e5107969411
+langcode: en-gb
+status: true
+dependencies: {  }
+name: card_w960
+label: 'Card 960 (WebP)'
+effects:
+  b73ce8e4-4b5f-42d4-91c6-000000000015:
+    uuid: b73ce8e4-4b5f-42d4-91c6-000000000015
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 960
+      height: 540
+      anchor: center-center
+  b73ce8e4-4b5f-42d4-91c6-000000000016:
+    uuid: b73ce8e4-4b5f-42d4-91c6-000000000016
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp

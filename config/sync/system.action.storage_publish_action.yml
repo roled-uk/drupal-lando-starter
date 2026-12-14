@@ -1,0 +1,13 @@
+uuid: cdf8c8a9-ce18-4c30-a07a-caa79ffb7f6e
+langcode: en-gb
+status: true
+dependencies:
+  module:
+    - storage
+_core:
+  default_config_hash: GshFz5aCFEMaI0o5MiR4Mw9gq6JQTU_Tw09_Uct9rAE
+id: storage_publish_action
+label: 'Publish storage data'
+type: storage
+plugin: 'entity:publish_action:storage'
+configuration: {  }

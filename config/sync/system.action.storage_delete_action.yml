@@ -1,0 +1,13 @@
+uuid: 8841d0e5-ea9d-4d01-b1ae-024d792218f8
+langcode: en-gb
+status: true
+dependencies:
+  module:
+    - storage
+_core:
+  default_config_hash: XOMfWp9zpdirMH0NwdjGj_ezxp_K2MjSDVMoWT0o-ck
+id: storage_delete_action
+label: 'Delete storage data'
+type: storage
+plugin: 'entity:delete_action:storage'
+configuration: {  }

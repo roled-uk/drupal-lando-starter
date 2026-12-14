@@ -1,0 +1,13 @@
+uuid: 709445d6-90a0-48d4-bb92-da1dab40f049
+langcode: en-gb
+status: true
+dependencies:
+  module:
+    - storage
+_core:
+  default_config_hash: Eb6ftt7gpDLF88cqKC_-em06xYJeGRj3XvY41Htt7s0
+id: storage_unpublish_action
+label: 'Unpublish storage data'
+type: storage
+plugin: 'entity:unpublish_action:storage'
+configuration: {  }

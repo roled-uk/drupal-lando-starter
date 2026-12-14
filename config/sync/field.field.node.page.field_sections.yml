@@ -1,0 +1,54 @@
+uuid: 94fd77b1-e7b3-4cad-a921-b8d6dfa7225d
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sections
+    - node.type.page
+    - paragraphs.paragraphs_type.card_grid
+    - paragraphs.paragraphs_type.cta
+    - paragraphs.paragraphs_type.hero
+    - paragraphs.paragraphs_type.image_text
+    - paragraphs.paragraphs_type.rich_text
+  module:
+    - entity_reference_revisions
+id: node.page.field_sections
+field_name: field_sections
+entity_type: node
+bundle: page
+label: 'Page sections'
+description: 'Add and reorder reusable sections below the page body. Use Card grid to add cards.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      hero: hero
+      rich_text: rich_text
+      image_text: image_text
+      card_grid: card_grid
+      cta: cta
+    negate: 0
+    target_bundles_drag_drop:
+      card:
+        weight: 4
+        enabled: false
+      card_grid:
+        weight: 3
+        enabled: true
+      cta:
+        weight: 5
+        enabled: true
+      hero:
+        weight: 0
+        enabled: true
+      image_text:
+        weight: 2
+        enabled: true
+      rich_text:
+        weight: 1
+        enabled: true
+field_type: entity_reference_revisions

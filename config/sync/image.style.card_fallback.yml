@@ -1,0 +1,15 @@
+uuid: 484e919f-42a0-4a05-b235-57ef50f9f1ac
+langcode: en-gb
+status: true
+dependencies: {  }
+name: card_fallback
+label: 'Card fallback'
+effects:
+  b73ce8e4-4b5f-42d4-91c6-000000000017:
+    uuid: b73ce8e4-4b5f-42d4-91c6-000000000017
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 640
+      height: 360
+      anchor: center-center

@@ -1,0 +1,43 @@
+# HTTPS, www and HSTS rules; Composer scaffold prepends this to web/.htaccess.
+<IfModule mod_rewrite.c>
+  RewriteEngine on
+
+  # Some hosts (a cPanel server behind Cloudflare, December 2026) ignore
+  # <Files> and <FilesMatch> denials, Drupal's own included, and serve source
+  # files as text. Refuse the files Drupal's <FilesMatch> protects, plus any
+  # error_log PHP writes, by rewrite. Like <FilesMatch>, only files that exist,
+  # so no Drupal path is caught; /.well-known/ stays reachable.
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule "(^|/)(error_log|[^/]*\.(engine|inc|install|make|module|profile|po|sh|[^/]*sql|theme|twig|tpl(\.php)?|xtmpl|yml)(~|\.sw[op]|\.bak|\.orig|\.save)?|\.(?!well-known)[^/]*|Entries[^/]*|Repository|Root|Tag|Template|composer\.(json|lock)|web\.config|yarn\.lock|package(-lock)?\.json|#[^/]*#|[^/]*\.php(~|\.sw[op]|\.bak|\.orig|\.save))$" - [F]
+
+  # Leave certificate checks and local or test hosts alone, and redirect only on
+  # a request's first pass: Drupal's own rule sends a missing file back through
+  # here as /index.php, which would otherwise redirect a /.well-known/ request.
+  RewriteCond %{ENV:REDIRECT_STATUS} !^$ [OR]
+  RewriteCond %{REQUEST_URI} ^/\.well-known/ [OR]
+  RewriteCond %{HTTP_HOST} \.lndo\.site(:\d+)?$ [NC,OR]
+  RewriteCond %{HTTP_HOST} \.localhost(:\d+)?$ [NC,OR]
+  RewriteCond %{HTTP_HOST} \.test(:\d+)?$ [NC,OR]
+  RewriteCond %{HTTP_HOST} ^[0-9.]+(:\d+)?$ [OR]
+  RewriteCond %{HTTP_HOST} ^\[ [OR]
+  RewriteCond %{HTTP_HOST} ^[^.]*$
+  # S=2 skips exactly the next two RewriteRules; review this when adding a rule.
+  RewriteRule ^ - [S=2]
+
+  # A top-level domain, secure or not, goes to https://www.
+  # Add another country's second-level suffix to this condition in the site's copy.
+  RewriteCond %{HTTP_HOST} ^((?:[^.:]+\.(?:co|org|me|net|ltd|plc|sch|ac|gov|nhs|police)\.uk)|(?:[^.:]+\.[^.:]+))(?::\d+)?$ [NC]
+  RewriteRule ^ https://www.%1%{REQUEST_URI} [R=301,L]
+
+  # Anything else not secure goes to https on the same address.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteCond %{HTTP_HOST} ^([^:]+)
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <If "(%{HTTPS} == 'on' || req('X-Forwarded-Proto') =~ /^https$/i) && %{HTTP_HOST} !~ /(\.lndo\.site|\.localhost|\.test)(:\d+)?$|^[0-9.]+(:\d+)?$|^\[|^[^.]*$/i">
+    Header always set Strict-Transport-Security "max-age=31536000"
+  </If>
+</IfModule>

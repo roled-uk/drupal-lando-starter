@@ -1,0 +1,93 @@
+name: drupal-starter
+recipe: drupal11
+config:
+  php: '8.4'
+  composer_version: "2.11.2"
+  via: apache
+  webroot: web
+  database: mariadb
+  drush: ^12
+  xdebug: false
+  config:
+    php: lando/php.ini
+    database: lando/mariadb.cnf
+
+proxy:
+  appserver:
+    - drupal-starter.lndo.site
+  mailhog:
+    - mail.drupal-starter.lndo.site
+  pma:
+    - pma.drupal-starter.lndo.site
+
+services:
+  database:
+    type: mariadb:10.6
+    overrides:
+      image: bitnamilegacy/mariadb:10.6.20-debian-12-r2
+    creds:
+      database: drupal
+      user: drupal
+      password: drupal
+    portforward: true
+    run_as_root:
+      - mysql -uroot -e "CREATE DATABASE IF NOT EXISTS drupal_testing; GRANT ALL PRIVILEGES ON drupal_testing.* TO 'drupal'@'%';"
+    scanner: false
+  appserver:
+    type: php:8.4
+    scanner: false
+    build_as_root:
+      - apt-get update -y
+    build:
+      - COMPOSER_PROCESS_TIMEOUT=1200 composer install --no-interaction
+    run:
+      - bash /app/lando/install.sh
+    overrides:
+      environment:
+        PHP_IDE_CONFIG: "serverName=appserver"
+        XDEBUG_SESSION_START: lando
+        PHP_MEMORY_LIMIT: 1024M
+        PHP_OPCACHE_MEMORY_CONSUMPTION: 256
+        PHP_OPCACHE_MAX_ACCELERATED_FILES: 10000
+        PHP_OPCACHE_VALIDATE_TIMESTAMPS: "1"
+        PHP_OPCACHE_REVALIDATE_FREQ: "0"
+        XDEBUG_MODE: develop,debug
+        XDEBUG_MAX_NESTING_LEVEL: 512
+        PHP_SENDMAIL_PATH: '/usr/sbin/sendmail -S mailhog:1025'
+  mailhog:
+    type: mailhog
+    hogfrom:
+      - appserver
+    portforward: true
+    scanner: false
+    ssl: true
+  pma:
+    type: phpmyadmin
+    hosts:
+      - database
+    scanner: false
+    ssl: true
+
+tooling:
+  install:
+    service: appserver
+    description: Install Drupal from configuration if it is not installed.
+    cmd: bash /app/lando/install.sh
+
+  reinstall:
+    service: appserver
+    description: Replace the database with a fresh install from configuration.
+    cmd: bash /app/lando/install.sh --force
+
+  xon:
+    service: appserver
+    description: Enable Xdebug (Apache).
+    cmd: docker-php-ext-enable xdebug && /etc/init.d/apache2 reload && echo "Xdebug enabled"
+    user: root
+
+  xoff:
+    service: appserver
+    description: Disable Xdebug (Apache).
+    cmd: rm -f /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini && /etc/init.d/apache2 reload && echo "Xdebug disabled"
+    user: root
+

@@ -1,0 +1,21 @@
+uuid: 4597a757-0099-411f-9533-35a1d1f46607
+langcode: en-gb
+status: true
+dependencies: {  }
+name: responsive_w960
+label: 'Width 960 (WebP)'
+effects:
+  b73ce8e4-4b5f-42d4-91c6-000000000005:
+    uuid: b73ce8e4-4b5f-42d4-91c6-000000000005
+    id: image_scale
+    weight: 1
+    data:
+      width: 960
+      height: null
+      upscale: false
+  b73ce8e4-4b5f-42d4-91c6-000000000006:
+    uuid: b73ce8e4-4b5f-42d4-91c6-000000000006
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp

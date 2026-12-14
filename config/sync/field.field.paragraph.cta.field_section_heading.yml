@@ -1,0 +1,19 @@
+uuid: f6839451-17ea-4093-a2e2-9402305def68
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_section_heading
+    - paragraphs.paragraphs_type.cta
+id: paragraph.cta.field_section_heading
+field_name: field_section_heading
+entity_type: paragraph
+bundle: cta
+label: Heading
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,21 @@
+uuid: 51d28ba2-cc87-42bd-8ebd-d7d6eb7a4442
+langcode: en-gb
+status: true
+dependencies: {  }
+name: card_w480
+label: 'Card 480 (WebP)'
+effects:
+  b73ce8e4-4b5f-42d4-91c6-000000000011:
+    uuid: b73ce8e4-4b5f-42d4-91c6-000000000011
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 480
+      height: 270
+      anchor: center-center
+  b73ce8e4-4b5f-42d4-91c6-000000000012:
+    uuid: b73ce8e4-4b5f-42d4-91c6-000000000012
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp

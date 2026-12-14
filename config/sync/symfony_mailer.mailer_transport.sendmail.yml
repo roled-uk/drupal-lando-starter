@@ -1,0 +1,12 @@
+uuid: 9e9252b0-4f48-445f-9703-d1552f84e30d
+langcode: en-gb
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: JlhtZGzrKvb_1TFIVW-o2lEEoeutUxHkdpZ1WzIkJMY
+id: sendmail
+label: Sendmail
+plugin: sendmail
+configuration:
+  query:
+    command: ''

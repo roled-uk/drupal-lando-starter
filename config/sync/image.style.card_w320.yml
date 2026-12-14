@@ -1,0 +1,21 @@
+uuid: 29d331cc-d0bf-45e4-b796-9c234aa6e9ea
+langcode: en-gb
+status: true
+dependencies: {  }
+name: card_w320
+label: 'Card 320 (WebP)'
+effects:
+  b73ce8e4-4b5f-42d4-91c6-000000000009:
+    uuid: b73ce8e4-4b5f-42d4-91c6-000000000009
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 320
+      height: 180
+      anchor: center-center
+  b73ce8e4-4b5f-42d4-91c6-000000000010:
+    uuid: b73ce8e4-4b5f-42d4-91c6-000000000010
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp

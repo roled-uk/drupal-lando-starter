@@ -1,0 +1,11 @@
+uuid: d0c6eb35-129c-4e38-88d3-d189b8ab2050
+langcode: en-gb
+status: true
+dependencies:
+  module:
+    - media
+id: media.section
+label: Section
+description: ''
+targetEntityType: media
+cache: true

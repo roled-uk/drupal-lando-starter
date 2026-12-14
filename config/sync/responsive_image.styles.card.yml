@@ -1,0 +1,26 @@
+uuid: 93fb0dd7-9e77-493e-8ddd-0fc9ec29b2ee
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - image.style.card_fallback
+    - image.style.card_w320
+    - image.style.card_w480
+    - image.style.card_w640
+    - image.style.card_w960
+id: card
+label: Card
+image_style_mappings:
+  -
+    image_mapping_type: sizes
+    image_mapping:
+      sizes: '(min-width: 1280px) 427px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw'
+      sizes_image_styles:
+        - card_w320
+        - card_w480
+        - card_w640
+        - card_w960
+    breakpoint_id: responsive_image.viewport_sizing
+    multiplier: 1x
+breakpoint_group: responsive_image
+fallback_image_style: card_fallback

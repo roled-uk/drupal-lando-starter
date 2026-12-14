@@ -1,0 +1,24 @@
+uuid: 0302ba39-d22b-4d8d-a672-a4d87b922e10
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_section_text
+    - filter.format.basic_html
+    - paragraphs.paragraphs_type.image_text
+  module:
+    - text
+id: paragraph.image_text.field_section_text
+field_name: field_section_text
+entity_type: paragraph
+bundle: image_text
+label: Text
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+field_type: text_long

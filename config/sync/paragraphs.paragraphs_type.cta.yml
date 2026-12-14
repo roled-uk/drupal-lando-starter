@@ -1,0 +1,10 @@
+uuid: c786ee0d-a20b-4d89-95b9-3213e0266cd2
+langcode: en-gb
+status: true
+dependencies: {  }
+id: cta
+label: 'Call to action'
+icon_uuid: null
+icon_default: null
+description: 'Highlight a heading and a required action link.'
+behavior_plugins: {  }

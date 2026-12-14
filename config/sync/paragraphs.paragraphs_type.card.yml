@@ -1,0 +1,10 @@
+uuid: 1221b8a6-fc50-49c7-ad57-c48259b3321e
+langcode: en-gb
+status: true
+dependencies: {  }
+id: card
+label: Card
+icon_uuid: null
+icon_default: null
+description: 'A nested card used within a Card grid.'
+behavior_plugins: {  }

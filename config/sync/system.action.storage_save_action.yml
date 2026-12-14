@@ -1,0 +1,13 @@
+uuid: 6fea6b98-1dce-4ba9-a6f5-4955805b1fa3
+langcode: en-gb
+status: true
+dependencies:
+  module:
+    - storage
+_core:
+  default_config_hash: niuhIMcFZrHE9Y8V6laYmbmI4rnUvMoj3A80EUgcs44
+id: storage_save_action
+label: 'Save storage data'
+type: storage
+plugin: 'entity:save_action:storage'
+configuration: {  }

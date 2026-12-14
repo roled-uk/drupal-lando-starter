@@ -1,0 +1,10 @@
+uuid: c95504bf-5455-444d-8ad4-2f49ca5f952b
+langcode: en-gb
+status: true
+dependencies: {  }
+id: hero
+label: Hero
+icon_uuid: null
+icon_default: null
+description: 'Introduce a page with a heading, text, optional image and link.'
+behavior_plugins: {  }

@@ -1,0 +1,24 @@
+uuid: 0ca856fd-0724-4c4c-9f39-13985549c0ee
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_section_text
+    - filter.format.basic_html
+    - paragraphs.paragraphs_type.cta
+  module:
+    - text
+id: paragraph.cta.field_section_text
+field_name: field_section_text
+entity_type: paragraph
+bundle: cta
+label: Text
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+field_type: text_long

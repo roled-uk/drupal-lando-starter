@@ -1,0 +1,21 @@
+uuid: f3d0c057-f572-4e8e-b240-6f7bcac224d9
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_meta_tags
+    - node.type.page
+  module:
+    - metatag
+id: node.page.field_meta_tags
+field_name: field_meta_tags
+entity_type: node
+bundle: page
+label: 'Search metadata'
+description: 'Use Description to summarise this page for search results. For a page built only from sections, replace [node:summary] with a short description. Pages using Body can keep the automatic summary.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: metatag

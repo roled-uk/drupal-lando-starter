@@ -1,0 +1,10 @@
+uuid: 66fd2294-998d-4f0d-805f-59e287fc9899
+langcode: en-gb
+status: true
+dependencies: {  }
+id: image_text
+label: 'Image and text'
+icon_uuid: null
+icon_default: null
+description: 'Place reusable image media beside text.'
+behavior_plugins: {  }

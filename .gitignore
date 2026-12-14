@@ -1,0 +1,43 @@
+# Project files
+/.idea/
+/.env
+/tmp/
+/private/
+/.lando/
+/.lando.local.yml
+
+# Logs
+*.log
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Drupal / Composer
+/vendor/
+/drush/contrib/
+**/node_modules/
+
+# Drupal build artefacts managed by Composer
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+/web/profiles/contrib/
+
+# Per-environment settings and files
+/web/sites/*/settings.php
+/web/sites/*/settings.local.php
+/web/sites/*/settings.*.php
+!/web/sites/default/settings.php
+!/web/sites/default/settings.lando.php
+/web/sites/*/services.yml
+/web/sites/*/files/
+/web/sites/simpletest
+
+# Local config splits (keep /config/sync tracked)
+#/config/sync/
+ /config/sync_dev/
+
+/phpstorm-setup.rtf

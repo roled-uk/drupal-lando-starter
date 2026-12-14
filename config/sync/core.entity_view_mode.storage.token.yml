@@ -1,0 +1,11 @@
+uuid: 6776ae2f-57b0-48a6-bf50-c802ab64c539
+langcode: en-gb
+status: true
+dependencies:
+  module:
+    - storage
+id: storage.token
+label: Token
+description: null
+targetEntityType: storage
+cache: true

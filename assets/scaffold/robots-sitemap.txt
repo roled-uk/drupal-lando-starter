@@ -1,0 +1,3 @@
+
+# Replace www.example.com with the live www address, as in simple_sitemap.settings base_url.
+Sitemap: https://www.example.com/sitemap.xml

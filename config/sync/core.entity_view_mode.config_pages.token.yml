@@ -1,0 +1,11 @@
+uuid: 848d6946-747b-4571-826e-82f633ebff94
+langcode: en-gb
+status: true
+dependencies:
+  module:
+    - config_pages
+id: config_pages.token
+label: Token
+description: null
+targetEntityType: config_pages
+cache: true

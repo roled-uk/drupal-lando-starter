@@ -1,0 +1,12 @@
+uuid: de1fbc07-2ce7-4615-8102-9e621e5d7a0d
+langcode: en-gb
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: PY9HA-hogF4_qq5gZ-TqZDTixx170-APxTcq4rpa014
+id: public_files
+label: 'Public Files Directory'
+type: DrupalFiles
+config:
+  name: 'Public Files Directory'
+  directory: 'public://'

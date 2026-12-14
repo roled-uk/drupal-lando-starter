@@ -1,0 +1,21 @@
+uuid: 7ae8014f-9f67-46a4-851d-926a81a55599
+langcode: en-gb
+status: true
+dependencies: {  }
+name: responsive_w480
+label: 'Width 480 (WebP)'
+effects:
+  b73ce8e4-4b5f-42d4-91c6-000000000001:
+    uuid: b73ce8e4-4b5f-42d4-91c6-000000000001
+    id: image_scale
+    weight: 1
+    data:
+      width: 480
+      height: null
+      upscale: false
+  b73ce8e4-4b5f-42d4-91c6-000000000002:
+    uuid: b73ce8e4-4b5f-42d4-91c6-000000000002
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp

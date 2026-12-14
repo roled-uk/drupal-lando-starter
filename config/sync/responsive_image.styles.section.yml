@@ -1,0 +1,26 @@
+uuid: 943f5c39-1b3e-483c-9078-5324b291e9a5
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - image.style.responsive_w1280
+    - image.style.responsive_w480
+    - image.style.responsive_w640
+    - image.style.responsive_w960
+    - image.style.wide
+id: section
+label: Section
+image_style_mappings:
+  -
+    image_mapping_type: sizes
+    image_mapping:
+      sizes: '(min-width: 1280px) 640px, (min-width: 768px) 50vw, 100vw'
+      sizes_image_styles:
+        - responsive_w480
+        - responsive_w640
+        - responsive_w960
+        - responsive_w1280
+    breakpoint_id: responsive_image.viewport_sizing
+    multiplier: 1x
+breakpoint_group: responsive_image
+fallback_image_style: wide
