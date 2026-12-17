@@ -1,5 +1,7 @@
 # Drupal Lando starter
 
+[![CI](https://github.com/roled-uk/drupal-lando-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/roled-uk/drupal-lando-starter/actions/workflows/ci.yml) [![Licence: GPL-2.0-or-later](https://img.shields.io/badge/licence-GPL--2.0--or--later-blue.svg)](LICENSE)
+
 A public Drupal 11.4 starter based on Drupal's recommended project, with PHP 8.4
 and a `web` document root. A fresh clone installs itself from the committed
 configuration on the first `lando start`.
@@ -74,3 +76,11 @@ Change the site name in Drupal's Basic site settings and export it with
 `lando drush cex`. Add custom modules under `web/modules/custom` and themes under
 `web/themes/custom`. Keep local overrides in the ignored
 `web/sites/default/settings.local.php`; keep private data under ignored `private/`.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, tests and pull request guidance.
+
+## Security
+
+See [SECURITY.md](SECURITY.md) for supported versions and private vulnerability reporting.

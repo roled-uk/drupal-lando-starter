@@ -1,0 +1,137 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  install-and-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      database:
+        image: mariadb:10.6
+        env:
+          MARIADB_DATABASE: drupal
+          MARIADB_USER: drupal
+          MARIADB_PASSWORD: drupal
+          MARIADB_ROOT_PASSWORD: drupal
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: gd, pdo_mysql, mbstring, intl, zip, opcache
+          tools: composer:v2
+          coverage: none
+
+      - name: Locate Composer download cache
+        id: composer-cache
+        run: echo "directory=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v5
+        with:
+          path: ${{ steps.composer-cache.outputs.directory }}
+          key: ${{ runner.os }}-php-8.4-composer-${{ hashFiles('composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-php-8.4-composer-
+
+      - name: Install PHP dependencies
+        run: |
+          composer validate --no-check-publish
+          composer install --no-interaction --no-progress
+
+      - name: Prepare CI settings and private files
+        run: |
+          mkdir -p private/files web/sites/default/files
+          php -r 'file_put_contents($argv[1], bin2hex(random_bytes(32)) . PHP_EOL);' private/salt.txt
+          cat > web/sites/default/settings.local.php <<'PHP'
+          <?php
+          $databases['default']['default'] = [
+            'database' => 'drupal',
+            'username' => 'drupal',
+            'password' => 'drupal',
+            'prefix' => '',
+            'host' => '127.0.0.1',
+            'port' => '3306',
+            'driver' => 'mysql',
+            'namespace' => 'Drupal\\mysql\\Driver\\Database\\mysql',
+            'autoload' => 'core/modules/mysql/src/Driver/Database/mysql/',
+            'init_commands' => [
+              'isolation_level' => 'SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED',
+            ],
+          ];
+          $config['automated_cron.settings']['interval'] = 0;
+          PHP
+
+      - name: Install from exported configuration
+        run: |
+          vendor/bin/drush --root=web site:install --existing-config -y \
+            --account-name=admin --account-pass=admin --account-mail=admin@example.com
+          vendor/bin/drush --root=web simple-sitemap:generate
+          vendor/bin/drush --root=web cr
+
+      - name: Assert configuration and database are up to date
+        run: |
+          config_status="$(vendor/bin/drush --root=web --no-ansi config:status 2>&1)"
+          printf '%s\n' "$config_status"
+          grep -Fq 'No differences between DB and sync directory.' <<< "$config_status"
+          update_status="$(vendor/bin/drush --root=web --no-ansi updatedb:status 2>&1)"
+          printf '%s\n' "$update_status"
+          grep -Fq 'No database updates required.' <<< "$update_status"
+
+      - name: Start the site and wait for HTTP 200
+        run: |
+          php -S 127.0.0.1:8080 -t web web/.ht.router.php > private/server.log 2>&1 &
+          for attempt in {1..60}; do
+            if [ "$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 5 http://127.0.0.1:8080/ || true)" = '200' ]; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat private/server.log
+          exit 1
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install browser test dependencies
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Run desktop and mobile smoke tests
+        env:
+          PLAYWRIGHT_BASE_URL: http://127.0.0.1:8080
+          PLAYWRIGHT_HTML_OPEN: never
+        run: npx playwright test --reporter=list,html --output=test-results
+
+      - name: Upload browser failure reports
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: playwright-failure-reports
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore

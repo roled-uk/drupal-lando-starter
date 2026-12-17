@@ -1,0 +1,34 @@
+name: Bug report
+description: Report a problem with setup, configuration or smoke tests.
+body:
+  - type: markdown
+    attributes:
+      value: Report vulnerabilities through the Security tab. Remove secrets and personal data from examples and logs.
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Which release or commit did you use?
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include your operating system and relevant Lando, Docker, PHP and Node.js versions. Say whether this is a fresh install.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the commands you ran and any configuration changes.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results
+      description: Include relevant error output or smoke-test failures, with private information removed.
+    validations:
+      required: true

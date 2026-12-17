@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest a focused improvement to this Drupal starter.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What setup or development problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Explain the improvement and how it fits a reusable Drupal and Lando starter.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and trade-offs
+      description: Describe workarounds and any additional dependencies or maintenance involved.
