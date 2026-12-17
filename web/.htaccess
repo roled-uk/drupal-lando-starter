@@ -5,10 +5,11 @@
   # Some hosts (a cPanel server behind Cloudflare, December 2026) ignore
   # <Files> and <FilesMatch> denials, Drupal's own included, and serve source
   # files as text. Refuse the files Drupal's <FilesMatch> protects, plus any
-  # error_log PHP writes, by rewrite. Like <FilesMatch>, only files that exist,
-  # so no Drupal path is caught; /.well-known/ stays reachable.
+  # error_log PHP writes, by rewrite, and core's text files that reveal its
+  # version. Like <FilesMatch>, only files that exist, so no Drupal path is
+  # caught; /.well-known/ stays reachable.
   RewriteCond %{REQUEST_FILENAME} -f
-  RewriteRule "(^|/)(error_log|[^/]*\.(engine|inc|install|make|module|profile|po|sh|[^/]*sql|theme|twig|tpl(\.php)?|xtmpl|yml)(~|\.sw[op]|\.bak|\.orig|\.save)?|\.(?!well-known)[^/]*|Entries[^/]*|Repository|Root|Tag|Template|composer\.(json|lock)|web\.config|yarn\.lock|package(-lock)?\.json|#[^/]*#|[^/]*\.php(~|\.sw[op]|\.bak|\.orig|\.save))$" - [F]
+  RewriteRule "(^|/)(error_log|(CHANGELOG|COPYRIGHT|INSTALL[^/]*|MAINTAINERS|UPDATE)\.txt|[^/]*\.(engine|inc|install|make|module|profile|po|sh|[^/]*sql|theme|twig|tpl(\.php)?|xtmpl|yml)(~|\.sw[op]|\.bak|\.orig|\.save)?|\.(?!well-known)[^/]*|Entries[^/]*|Repository|Root|Tag|Template|composer\.(json|lock)|web\.config|yarn\.lock|package(-lock)?\.json|#[^/]*#|[^/]*\.php(~|\.sw[op]|\.bak|\.orig|\.save))$" - [F]
 
   # Leave certificate checks and local or test hosts alone, and redirect only on
   # a request's first pass: Drupal's own rule sends a missing file back through

@@ -17,6 +17,8 @@ fi
 if [ "$(vendor/bin/drush --root=web status --field=bootstrap 2>/dev/null || true)" != "Successful" ]; then
   vendor/bin/drush --root=web site:install --existing-config -y \
     --account-name=admin --account-pass=admin --account-mail=admin@example.com
+  # Build the XML sitemap now rather than waiting for the first cron run.
+  vendor/bin/drush --root=web simple-sitemap:generate
 fi
 
 vendor/bin/drush --root=web cr
