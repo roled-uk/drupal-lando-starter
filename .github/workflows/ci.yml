@@ -34,7 +34,7 @@ jobs:
           --health-retries=10
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - uses: shivammathur/setup-php@v2
         with:
@@ -47,7 +47,7 @@ jobs:
         id: composer-cache
         run: echo "directory=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/cache@v5
+      - uses: actions/cache@v6
         with:
           path: ${{ steps.composer-cache.outputs.directory }}
           key: ${{ runner.os }}-php-8.4-composer-${{ hashFiles('composer.lock') }}
@@ -100,17 +100,18 @@ jobs:
 
       - name: Start the site and wait for HTTP 200
         run: |
-          php -S 127.0.0.1:8080 -t web web/.ht.router.php > private/server.log 2>&1 &
+          cd web
+          php -S 127.0.0.1:8080 .ht.router.php > ../private/server.log 2>&1 &
           for attempt in {1..60}; do
             if [ "$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 5 http://127.0.0.1:8080/ || true)" = '200' ]; then
               exit 0
             fi
             sleep 1
           done
-          cat private/server.log
+          cat ../private/server.log
           exit 1
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
@@ -128,7 +129,7 @@ jobs:
 
       - name: Upload browser failure reports
         if: failure()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-failure-reports
           path: |
