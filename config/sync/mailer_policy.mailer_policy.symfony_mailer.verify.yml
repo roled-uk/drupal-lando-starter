@@ -1,10 +1,10 @@
-uuid: 24162e33-1199-48d7-82e3-6324cb54285c
+uuid: c6df32a9-651c-4ff8-8082-4dac3617bea4
 langcode: en-gb
 status: true
-dependencies: {  }
-_core:
-  default_config_hash: DFUx4b0nNPB5fhmZ-OpidH3bHbBGm3G0_3KmJIyl19g
-id: symfony_mailer.test
+dependencies:
+  module:
+    - symfony_mailer
+id: symfony_mailer.verify
 configuration:
   email_body:
     content:

@@ -18,8 +18,9 @@ updates:
       composer:
         patterns: ['*']
     ignore:
+      # Move Drupal core to a new minor by hand, with every core package together.
       - dependency-name: 'drupal/core*'
-        update-types: ['version-update:semver-major']
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
 
   - package-ecosystem: npm
     directory: /

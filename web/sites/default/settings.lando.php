@@ -34,8 +34,8 @@ $config['system.logging']['error_level'] = 'verbose';
 // Send mail to this app's MailHog. Lando's internal hostnames use the project
 // name (the app name without punctuation), so another app's MailHog is never
 // picked up through the shared network.
-$config['symfony_mailer.mailer_transport.sendmail']['plugin'] = 'smtp';
-$config['symfony_mailer.mailer_transport.sendmail']['configuration'] = [
+$config['mailer_transport.mailer_transport.sendmail']['plugin'] = 'smtp';
+$config['mailer_transport.mailer_transport.sendmail']['configuration'] = [
   'user' => '',
   'pass' => '',
   'host' => 'mailhog.' . getenv('LANDO_APP_PROJECT') . '.internal',

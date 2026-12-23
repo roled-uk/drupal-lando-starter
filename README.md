@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/roled-uk/drupal-lando-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/roled-uk/drupal-lando-starter/actions/workflows/ci.yml) [![Licence: GPL-2.0-or-later](https://img.shields.io/badge/licence-GPL--2.0--or--later-blue.svg)](LICENSE)
 
-A public Drupal 11.4 starter based on Drupal's recommended project, with PHP 8.4
+A public Drupal 11.5 starter based on Drupal's recommended project, with PHP 8.4
 and a `web` document root. A fresh clone installs itself from the committed
 configuration on the first `lando start`.
 
@@ -23,7 +23,7 @@ Open https://drupal-starter.lndo.site and log in at `/user/login` with username
 These are local development defaults.
 
 Lando runs Composer, creates an ignored random hash salt and private files
-directory, then installs Drupal from `config/sync` using the Standard profile.
+directory, then installs Drupal from `config/sync` without an install profile.
 Later starts preserve the installed site; rebuilds check before installing.
 
 ## Included

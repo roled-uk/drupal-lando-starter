@@ -3,7 +3,6 @@ langcode: en-gb
 status: true
 dependencies:
   config:
-    - core.entity_view_mode.media.section
     - field.field.paragraph.image_text.field_image_position
     - field.field.paragraph.image_text.field_section_heading
     - field.field.paragraph.image_text.field_section_image

@@ -3,7 +3,6 @@ langcode: en-gb
 status: true
 dependencies:
   config:
-    - core.entity_view_mode.media.hero
     - field.field.paragraph.hero.field_section_heading
     - field.field.paragraph.hero.field_section_image
     - field.field.paragraph.hero.field_section_link
