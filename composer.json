@@ -43,7 +43,7 @@
         "drupal/token": "^1.15",
         "drupal/twig_tweak": "^3.4",
         "drupal/weight": "^3.6",
-        "drush/drush": "^13.3"
+        "drush/drush": "^15.0"
     },
     "conflict": {
         "drupal/drupal": "*"
